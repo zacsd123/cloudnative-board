@@ -4,15 +4,15 @@ kind: Kustomization
 namespace: board
 
 resources:
-  - postgres.yaml
-  - backend.yaml
-  - frontend.yaml
+- postgres.yaml
+- backend.yaml
+- frontend.yaml
 
 # newTag는 GitHub Actions가 자동으로 바꾼다. ArgoCD는 이 변경을 감지해 배포한다.
 images:
-  - name: board-backend
-    newName: ghcr.io/zacsd123/board-backend
-    newTag: init
-  - name: board-frontend
-    newName: ghcr.io/zacsd123/board-frontend
-    newTag: init
+- name: board-backend
+  newName: ghcr.io/zacsd123/board-backend
+  newTag: 3a52404
+- name: board-frontend
+  newName: ghcr.io/zacsd123/board-frontend
+  newTag: 3a52404
