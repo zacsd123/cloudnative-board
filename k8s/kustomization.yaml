@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: board
+
+resources:
+  - postgres.yaml
+  - backend.yaml
+  - frontend.yaml
+
+# newTag는 GitHub Actions가 자동으로 바꾼다. ArgoCD는 이 변경을 감지해 배포한다.
+images:
+  - name: board-backend
+    newName: ghcr.io/zacsd123/board-backend
+    newTag: init
+  - name: board-frontend
+    newName: ghcr.io/zacsd123/board-frontend
+    newTag: init

@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: board
+  namespace: myargocd # Argo CD가 설치된 네임스페이스
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/zacsd123/cloudnative-board.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: board
+  syncPolicy:
+    automated:
+      prune: true # Git에서 지운 리소스는 클러스터에서도 삭제
+      selfHeal: true # 클러스터를 손으로 바꿔도 Git 상태로 복구
+    syncOptions:
+      - CreateNamespace=true

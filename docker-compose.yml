@@ -1,0 +1,32 @@
+# 쿠버네티스에 올리기 전 로컬 확인용: docker compose up --build → http://localhost:8080
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: board
+      POSTGRES_USER: board
+      POSTGRES_PASSWORD: local-only-password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "board", "-d", "board"]
+      interval: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: postgres
+      DB_NAME: board
+      DB_USER: board
+      DB_PASSWORD: local-only-password
+    depends_on:
+      postgres:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+volumes:
+  pgdata:

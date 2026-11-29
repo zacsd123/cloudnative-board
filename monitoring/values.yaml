@@ -1,0 +1,30 @@
+# kube-prometheus-stack 설정 (VM 1대에 맞춘 경량 구성)
+alertmanager:
+  enabled: false
+
+# k3s는 컨트롤 플레인이 한 프로세스라 아래 항목은 수집이 안 되므로 끈다
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    retention: 2d
+    # Helm release 라벨이 없는 ServiceMonitor도 수집
+    serviceMonitorSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 300Mi
+      limits:
+        memory: 1Gi
+
+grafana:
+  service:
+    type: NodePort
+    nodePort: 30030
