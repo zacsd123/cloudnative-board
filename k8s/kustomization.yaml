@@ -12,7 +12,7 @@ resources:
 images:
 - name: board-backend
   newName: ghcr.io/zacsd123/board-backend
-  newTag: 3a52404
+  newTag: df853ba
 - name: board-frontend
   newName: ghcr.io/zacsd123/board-frontend
-  newTag: 3a52404
+  newTag: df853ba
