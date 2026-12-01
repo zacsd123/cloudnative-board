@@ -67,7 +67,7 @@ export default function App() {
 
   return (
     <main>
-      <h1>클라우드 네이티브 게시판</h1>
+      <h1>클라우드 네이티브 게시판 v2</h1>
       {error && <p className="error">{error}</p>}
 
       <form onSubmit={submit}>
